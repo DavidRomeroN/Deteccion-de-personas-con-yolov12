@@ -1,0 +1,108 @@
+# Detección residencia — optimizado para tiempo real
+
+modelo: yolo12s.pt
+
+imgsz: 416
+
+conf: 0.32
+
+iou: 0.45
+
+half: true
+
+yolo_escala_inferencia: 0.6
+
+yolo_cada_n_frames: 2
+
+registro_yolo_cada_n_frames: 3
+
+max_personas: 6
+
+
+
+# Reconocimiento facial InsightFace
+# buffalo_s = rapido en CPU | buffalo_l = mas precision (mas lento)
+face_model: buffalo_s
+face_det_thresh: 0.42
+face_min_det_score: 0.38
+face_min_size: 24
+face_det_size: 320
+face_max_crop: 384
+face_min_area_ratio: 0.008
+face_models_dir: modelos_insightface
+
+# Reconocimiento — rostro ArcFace (512D) + cuerpo + esqueleto
+umbral_rostro: 0.38
+
+umbral_reid: 0.52
+
+umbral_esqueleto: 0.65
+
+umbral_fusion: 0.40
+
+umbral_fusion_cuerpo: 0.50
+
+margen_segundo: 0.04
+
+exigir_rostro_si_visible: false
+
+peso_rostro: 1.0
+
+peso_reid: 0.95
+
+peso_esqueleto: 0.90
+
+
+
+muestras_por_pose: 5
+
+intervalo_captura_seg: 0.25
+
+cada_n_frames_reconocer: 3
+
+reconocer_confirmar_frames: 2
+
+recon_debug: true
+
+
+
+orientacion_estable_frames: 4
+
+
+
+# Alertas WhatsApp al detectar residente registrado
+alerta_whatsapp: true
+
+alerta_cooldown_seg: 180
+
+alerta_confirmar_frames: 3
+
+alerta_guardar_local: true
+
+capturas_dir: capturas
+
+
+
+camara: 0
+
+
+
+registro_archivo: registrados/personas.json
+
+modelos_dir: modelos
+
+
+
+# Vigilancia nocturna del pasadizo (22:00 — 05:00)
+pasadizo:
+  hora_inicio: 22
+  hora_fin: 5
+  zona: "Pasadizo entre casas"
+  conf_minima: 0.35
+  confirmar_frames: 4
+  cooldown_seg: 90
+  clip_segundos_previos: 3
+  clip_segundos_posteriores: 5
+  clip_fps: 12
+  forzar_horario: true    # true = ignora horario (pruebas de día)
+  directorio_sucesos: sucesos

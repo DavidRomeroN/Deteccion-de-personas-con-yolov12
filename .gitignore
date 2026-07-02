@@ -1,0 +1,38 @@
+# Secretos y entorno local
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Datos personales y generados en runtime
+registrados/personas.json
+identidades/
+capturas/
+sucesos/
+logs/
+reportes/
+
+# Modelos (se descargan al primer uso; ver README)
+*.pt
+modelos_insightface/
+modelos/
+
+# IDE y sistema
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Temporales
+*.tmp
+*.log
+_tmp/
